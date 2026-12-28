@@ -79,19 +79,3 @@ The accuracy test had passed because it compared positions *on the screen*, and 
 To draw something standing up from the card, you need the camera's focal length, and a web page can't ask for it. MindAR assumes the same vertical viewing angle for every camera. A phone held upright sees a much taller view than that, so upright objects would come out the wrong height.
 
 We replaced that assumption with a typical value for a phone's main camera, based on the longer side of the picture, so it holds whichever way you turn the phone. It's still an estimate. If it's a bit wrong, the scene stays in place on the card but looks slightly too tall or too short.
-
-## Questions you may be asked
-
-**Why not WebXR, the browser's own AR system?** iPhone Safari doesn't support it. Image tracking needs only a camera and WebGL.
-
-**Why does it need HTTPS?** Browsers only give the camera to secure pages, so that nobody on the network can tamper with a page that's using it.
-
-**Is the video sent anywhere?** No. All tracking runs in the browser, and there's no server to send it to.
-
-**How do you know the physics is right?** 58 automated tests cover the known textbook cases and check that the rays meet at the image. The physics code is separate from the 3D code, so the tests don't need a browser.
-
-**Does it help students learn?** I don't know yet. It hasn't been tested with students, and that would be the next step.
-
-**What would you improve first?** Try the TraceAR library as a replacement for MindAR, test on more low-cost Android phones, and put it in front of a class.
-
-**Did you use AI to build it?** Answer this one honestly, in your own words. Know which decisions were yours and be ready to walk through the code.
