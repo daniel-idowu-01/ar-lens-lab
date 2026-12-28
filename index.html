@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1b2d" />
+    <title>Lens on your desk</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="home" class="page">
+      <!-- Drawn to scale: u = 63, f = 29.3, so v = 55. -->
+      <svg class="art" viewBox="0 0 150 72" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M4 36H146" stroke="#b9c6d8" stroke-width=".8" />
+        <path d="M12 12H75L142 66.9" stroke="#ffa62b" />
+        <path d="M12 12L142 61.5" stroke="#5cc8ff" />
+        <path d="M75 4C85 22 85 50 75 68C65 50 65 22 75 4Z" fill="#a9dcff55" stroke="#d8f0ff" />
+        <path d="M12 36V13M8.5 18L12 12L15.5 18" stroke="#ffe14d" stroke-width="2.4" />
+        <path d="M130 36V56M126.5 51L130 57L133.5 51" stroke="#ff7ac6" stroke-width="2.4" />
+      </svg>
+      <h1>Lens on your desk</h1>
+      <p id="problem" class="problem" role="alert" hidden></p>
+      <p>Point your phone at the printed card and a working lens experiment appears on your desk.</p>
+      <button id="start" class="primary" type="button">Start</button>
+      <button class="secondary open-preview" type="button">3D preview, no camera needed</button>
+      <p class="small">No card yet? <a href="./card.pdf" target="_blank">Open the card to print</a> (A5).</p>
+    </main>
+
+    <main id="permission" class="page" hidden>
+      <h1>We need your camera</h1>
+      <p>The camera finds the printed card, so the lens can be drawn on top of it.</p>
+      <p>The picture stays on your phone. Nothing is recorded or sent anywhere.</p>
+      <button id="allow" class="primary" type="button">Use my camera</button>
+      <button class="secondary open-preview" type="button">3D preview, no camera needed</button>
+      <button class="secondary go-home" type="button">Back</button>
+    </main>
+
+    <main id="lab" class="lab" hidden>
+      <div class="view">
+        <div id="stage" class="stage"></div>
+        <button class="exit go-home" type="button">Exit</button>
+        <p id="hint" class="hint" role="status" hidden></p>
+      </div>
+      <section class="panel" aria-label="Lens controls">
+        <p id="caption" class="caption" role="status"></p>
+        <p id="readout" class="readout"></p>
+        <div class="sliders">
+          <label class="slider">
+            <span>Object distance <b id="u-value"></b></span>
+            <input id="u-slider" type="range" />
+          </label>
+          <label class="slider">
+            <span>Focal length <b id="f-value"></b></span>
+            <input id="f-slider" type="range" />
+          </label>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

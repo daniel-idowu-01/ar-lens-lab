@@ -1,0 +1,27 @@
+{
+  "name": "ar-converging-lens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phone-based AR demo that teaches how a converging lens works",
+  "type": "module",
+  "scripts": {
+    "test": "node tools/test.mjs run",
+    "test:watch": "node tools/test.mjs watch",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.physics.json",
+    "dev": "vite",
+    "dev:phone": "vite --host --mode phone",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "card": "node tools/make-card.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

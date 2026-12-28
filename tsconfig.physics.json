@@ -1,0 +1,8 @@
+{
+  // Checks the physics on its own, WITHOUT browser types.
+  // If someone uses `document` or `window` in there, this check fails.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["src/physics"],
+  "exclude": ["src/physics/**/*.test.ts"]
+}

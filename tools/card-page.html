@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Card</title>
+<style>
+  @page { size: 210mm 148mm; margin: 0; }
+  body { margin: 0; }
+  img { display: block; width: 210mm; height: 148mm; }
+</style>
+<img src="../card/card.svg" alt="" />
+<script type="module">
+  import { Compiler } from "../src/vendor/mindar/mindar-image.prod.js";
+
+  /** Cuts the artwork out of the page, then has MindAR list its trackable points. */
+  window.makeTarget = async ({ page, art, width }) => {
+    const image = document.querySelector("img");
+    await image.decode();
+    const scale = width / art.w;
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.round(art.h * scale);
+    canvas
+      .getContext("2d")
+      .drawImage(image, -art.x * scale, -art.y * scale, page.w * scale, page.h * scale);
+
+    const compiler = new Compiler();
+    await compiler.compileImageTargets([canvas], () => {});
+    let binary = "";
+    for (const byte of new Uint8Array(compiler.exportData())) binary += String.fromCharCode(byte);
+    return { png: canvas.toDataURL("image/png").split(",")[1], mind: btoa(binary) };
+  };
+  document.title = "ready";
+</script>
